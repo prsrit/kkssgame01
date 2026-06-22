@@ -2,994 +2,501 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>🎯 AI Sport Wheel — Upskill AI for Sport & Research</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🏆 AI Sport Quiz — Upskill AI</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;900&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A1628;--card:#112040;--navy:#1A3E6B;--blue:#2C5F8A;
+  --teal:#0E9B8A;--gold:#F4B942;--pink:#E8425A;--green:#22C55E;
+  --purple:#7C3AED;--orange:#F97316;--text:#F0F4FF;--muted:#7A9CC0;
+  --a:#E8425A;--b:#3B82F6;--c:#22C55E;--d:#A855F7;
+}
+body{font-family:'Prompt','TH Sarabun New',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(44,95,138,0.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(124,58,237,0.1) 0%,transparent 60%);pointer-events:none;z-index:0}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.page{display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1}
+.page.show{display:flex}
 
-  :root {
-    --navy: #1A3E6B;
-    --blue: #2C5F8A;
-    --teal: #0E9B8A;
-    --gold: #F4B942;
-    --pink: #E8425A;
-    --purple: #7C3AED;
-    --green: #22C55E;
-    --orange: #F97316;
-    --bg: #0A1628;
-    --card: #112040;
-    --text: #F0F4FF;
-    --muted: #7A9CC0;
-  }
+/* ===== WELCOME ===== */
+#pg-welcome{align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+.logo-badge{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 16px;border-radius:20px;text-transform:uppercase;margin-bottom:8px}
+.hero-emoji{font-size:80px;line-height:1;margin:8px 0}
+h1.game-title{font-size:28px;font-weight:900;line-height:1.2;background:linear-gradient(135deg,#60CFFF,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.subtitle{font-size:14px;color:var(--muted);max-width:280px;line-height:1.6}
+.name-box{width:100%;max-width:320px;background:var(--card);border:2px solid rgba(255,255,255,0.12);border-radius:16px;color:var(--text);font-family:'Prompt',sans-serif;font-size:18px;font-weight:600;padding:16px 20px;text-align:center;outline:none;transition:border-color .2s}
+.name-box:focus{border-color:var(--teal)}
+.name-box::placeholder{color:var(--muted)}
+.btn-start{width:100%;max-width:320px;background:linear-gradient(135deg,var(--gold),#FF8C00);border:none;color:#1A0A00;font-family:'Prompt',sans-serif;font-size:20px;font-weight:900;padding:18px;border-radius:50px;cursor:pointer;box-shadow:0 4px 24px rgba(244,185,66,.5);transition:transform .15s,box-shadow .15s}
+.btn-start:active{transform:scale(.97)}
+.info-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:320px}
+.pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--muted)}
+.pill strong{color:var(--text)}
 
-  body {
-    font-family: 'Prompt', 'TH Sarabun New', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* ===== QUIZ ===== */
+#pg-quiz{padding:0;flex:1}
+.quiz-header{background:var(--card);padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:10}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.q-counter{font-size:13px;color:var(--muted);font-weight:600}
+.q-score{font-size:16px;font-weight:900;color:var(--gold)}
+.progress-bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:3px;transition:width .4s ease}
+.timer-wrap{display:flex;align-items:center;gap:8px;margin-top:10px}
+.timer-bar{flex:1;height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.timer-fill{height:100%;border-radius:4px;transition:width 1s linear}
+.timer-num{font-size:15px;font-weight:900;min-width:28px;text-align:right}
 
-  /* Stars bg */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
-      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.2) 0%, transparent 100%),
-      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.2) 0%, transparent 100%);
-    pointer-events: none;
-    z-index: 0;
-  }
+.quiz-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+.category-badge{display:inline-block;padding:4px 12px;border-radius:12px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.q-text{font-size:18px;font-weight:700;line-height:1.4;color:var(--text)}
+.q-type-badge{font-size:11px;color:var(--muted);margin-top:2px}
 
-  .container {
-    position: relative;
-    z-index: 1;
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 16px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice-btn{width:100%;background:var(--card);border:2px solid rgba(255,255,255,.1);border-radius:16px;color:var(--text);font-family:'Prompt',sans-serif;font-size:15px;font-weight:600;padding:14px 16px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;transition:all .15s;position:relative;overflow:hidden}
+.choice-btn:active{transform:scale(.98)}
+.choice-letter{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0}
+.choice-btn[data-letter="A"] .choice-letter{background:rgba(232,66,90,.2);color:var(--a)}
+.choice-btn[data-letter="B"] .choice-letter{background:rgba(59,130,246,.2);color:var(--b)}
+.choice-btn[data-letter="C"] .choice-letter{background:rgba(34,197,94,.2);color:var(--c)}
+.choice-btn[data-letter="D"] .choice-letter{background:rgba(168,85,247,.2);color:var(--d)}
+.choice-btn.correct{background:rgba(34,197,94,.15);border-color:var(--green);animation:pulse-green .4s ease}
+.choice-btn.wrong{background:rgba(232,66,90,.15);border-color:var(--pink)}
+.choice-btn.reveal{background:rgba(34,197,94,.15);border-color:var(--green)}
+.choice-btn:disabled{cursor:not-allowed;opacity:.7}
+@keyframes pulse-green{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
 
-  /* Header */
-  .header {
-    text-align: center;
-    padding: 12px 0 8px;
-  }
-  .header-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--teal), var(--blue));
-    color: white;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    padding: 4px 14px;
-    border-radius: 20px;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }
-  .header h1 {
-    font-size: 22px;
-    font-weight: 900;
-    line-height: 1.2;
-    background: linear-gradient(135deg, #60CFFF, var(--gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .header p {
-    font-size: 13px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
+/* TF Buttons */
+.tf-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf-btn{background:var(--card);border:2px solid rgba(255,255,255,.1);border-radius:20px;color:var(--text);font-family:'Prompt',sans-serif;font-size:22px;font-weight:900;padding:24px 8px;cursor:pointer;text-align:center;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tf-btn span.tf-emoji{font-size:36px}
+.tf-btn.correct{background:rgba(34,197,94,.2);border-color:var(--green)}
+.tf-btn.wrong{background:rgba(232,66,90,.2);border-color:var(--pink)}
+.tf-btn.reveal{background:rgba(34,197,94,.2);border-color:var(--green)}
+.tf-btn:disabled{cursor:not-allowed}
 
-  /* Screen management */
-  .screen { display: none; flex-direction: column; gap: 16px; flex: 1; }
-  .screen.active { display: flex; }
+.feedback-box{border-radius:14px;padding:14px 16px;font-size:14px;font-weight:600;line-height:1.5;display:none}
+.feedback-box.show{display:block}
+.feedback-box.correct-fb{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#86EFAC}
+.feedback-box.wrong-fb{background:rgba(232,66,90,.15);border:1px solid rgba(232,66,90,.3);color:#FCA5A5}
+.feedback-title{font-size:16px;font-weight:900;margin-bottom:4px}
 
-  /* Wheel container */
-  .wheel-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 0;
-  }
+.next-btn{background:linear-gradient(135deg,var(--teal),var(--blue));border:none;color:#fff;font-family:'Prompt',sans-serif;font-size:17px;font-weight:700;padding:16px;border-radius:16px;cursor:pointer;width:100%;display:none;transition:opacity .2s}
+.next-btn.show{display:block}
+.next-btn:active{opacity:.85}
 
-  .wheel-outer {
-    position: relative;
-    width: 300px;
-    height: 300px;
-  }
+/* ===== RESULT ===== */
+#pg-result{align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center}
+.result-emoji-big{font-size:80px;line-height:1}
+.result-title{font-size:26px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.score-circle{width:140px;height:140px;border-radius:50%;border:4px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(244,185,66,.08);box-shadow:0 0 30px rgba(244,185,66,.2)}
+.score-big{font-size:42px;font-weight:900;color:var(--gold);line-height:1}
+.score-label{font-size:13px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:320px}
+.stat-item{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;text-align:center}
+.stat-val{font-size:24px;font-weight:900;color:var(--teal)}
+.stat-lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.btn-lb{background:linear-gradient(135deg,var(--purple),var(--blue));border:none;color:#fff;font-family:'Prompt',sans-serif;font-size:17px;font-weight:700;padding:16px 32px;border-radius:50px;cursor:pointer;width:100%;max-width:320px}
+.btn-replay{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);font-family:'Prompt',sans-serif;font-size:15px;font-weight:600;padding:14px 32px;border-radius:50px;cursor:pointer;width:100%;max-width:320px}
 
-  .pointer {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 14px solid transparent;
-    border-right: 14px solid transparent;
-    border-top: 28px solid var(--gold);
-    filter: drop-shadow(0 2px 8px rgba(244,185,66,0.8));
-    z-index: 10;
-  }
+/* ===== LEADERBOARD ===== */
+#pg-board{padding:0;flex:1}
+.board-header{background:linear-gradient(135deg,var(--navy),var(--purple));padding:20px 16px 24px;text-align:center}
+.board-header h2{font-size:24px;font-weight:900;margin-top:8px}
+.board-header p{font-size:13px;opacity:.7;margin-top:4px}
+.board-list{padding:16px;display:flex;flex-direction:column;gap:10px}
+.board-item{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:all .3s}
+.board-item.top1{border-color:var(--gold);background:rgba(244,185,66,.08)}
+.board-item.top2{border-color:#C0C0C0;background:rgba(192,192,192,.06)}
+.board-item.top3{border-color:#CD7F32;background:rgba(205,127,50,.06)}
+.board-item.me{border-color:var(--teal);box-shadow:0 0 16px rgba(14,155,138,.2)}
+.rank-badge{font-size:22px;width:36px;text-align:center;flex-shrink:0}
+.board-name{flex:1;font-size:15px;font-weight:700}
+.board-name small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.board-pts{text-align:right}
+.pts-num{font-size:22px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pts-label{font-size:11px;color:var(--muted)}
+.board-footer{padding:16px;display:flex;flex-direction:column;gap:10px}
+.btn-refresh{background:linear-gradient(135deg,var(--teal),var(--blue));border:none;color:#fff;font-family:'Prompt',sans-serif;font-size:16px;font-weight:700;padding:14px;border-radius:16px;cursor:pointer;width:100%}
+.btn-home{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--text);font-family:'Prompt',sans-serif;font-size:15px;font-weight:600;padding:14px;border-radius:16px;cursor:pointer;width:100%}
 
-  #wheelCanvas {
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px var(--gold), 0 0 40px rgba(244,185,66,0.3);
-    display: block;
-  }
+/* confetti */
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden}
+.dot{position:absolute;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
-  .spin-btn {
-    background: linear-gradient(135deg, var(--gold), #FF8C00);
-    border: none;
-    color: #1A1A00;
-    font-family: 'Prompt', sans-serif;
-    font-size: 18px;
-    font-weight: 900;
-    padding: 14px 48px;
-    border-radius: 50px;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(244,185,66,0.5);
-    transition: transform 0.15s, box-shadow 0.15s;
-    letter-spacing: 0.5px;
-  }
-  .spin-btn:active { transform: scale(0.96); }
-  .spin-btn:disabled {
-    background: #444;
-    color: #888;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  /* Result card */
-  .result-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 20px;
-    padding: 20px;
-    text-align: center;
-    display: none;
-    position: relative;
-    overflow: hidden;
-  }
-  .result-card.show { display: block; }
-  .result-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(14,155,138,0.1), rgba(244,185,66,0.1));
-    pointer-events: none;
-  }
-  .result-emoji { font-size: 48px; margin-bottom: 8px; display: block; }
-  .result-category {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 6px;
-  }
-  .result-question {
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.4;
-    margin-bottom: 12px;
-    color: var(--text);
-  }
-  .ai-answer-area {
-    background: rgba(0,0,0,0.3);
-    border-radius: 12px;
-    padding: 14px;
-    text-align: left;
-    min-height: 60px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #C8E6FF;
-    border: 1px solid rgba(96,207,255,0.2);
-    position: relative;
-  }
-  .ai-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .ai-label::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--teal);
-    animation: pulse 1.5s infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.8); }
-  }
-  .typing-cursor {
-    display: inline-block;
-    width: 2px;
-    height: 14px;
-    background: var(--teal);
-    margin-left: 2px;
-    animation: blink 0.8s infinite;
-    vertical-align: middle;
-  }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-  /* Score/stats bar */
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .stat-card {
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 14px;
-    padding: 12px 8px;
-    text-align: center;
-  }
-  .stat-num {
-    font-size: 24px;
-    font-weight: 900;
-    color: var(--gold);
-    line-height: 1;
-  }
-  .stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-
-  /* Challenge card shown after AI answer */
-  .challenge-card {
-    background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(14,155,138,0.2));
-    border: 1px solid rgba(124,58,237,0.4);
-    border-radius: 16px;
-    padding: 16px;
-    display: none;
-  }
-  .challenge-card.show { display: block; }
-  .challenge-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #A78BFA;
-    margin-bottom: 8px;
-  }
-  .challenge-text {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.5;
-  }
-
-  /* Buttons row */
-  .btn-row {
-    display: flex;
-    gap: 10px;
-  }
-  .btn-secondary {
-    flex: 1;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: var(--text);
-    font-family: 'Prompt', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px;
-    border-radius: 14px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
-  .btn-primary {
-    flex: 1;
-    background: linear-gradient(135deg, var(--teal), var(--blue));
-    border: none;
-    color: white;
-    font-family: 'Prompt', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 12px;
-    border-radius: 14px;
-    cursor: pointer;
-    transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.9; }
-
-  /* History */
-  .history-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 240px;
-    overflow-y: auto;
-  }
-  .history-item {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    border: 1px solid rgba(255,255,255,0.05);
-  }
-  .history-emoji { font-size: 20px; flex-shrink: 0; }
-  .history-q { color: var(--muted); flex: 1; line-height: 1.4; }
-
-  /* Leaderboard */
-  .leaderboard {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .lb-item {
-    background: var(--card);
-    border-radius: 14px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border: 1px solid rgba(255,255,255,0.06);
-  }
-  .lb-rank { font-size: 18px; font-weight: 900; color: var(--muted); width: 28px; }
-  .lb-rank.gold { color: var(--gold); }
-  .lb-rank.silver { color: #C0C0C0; }
-  .lb-rank.bronze { color: #CD7F32; }
-  .lb-name { flex: 1; font-weight: 600; font-size: 15px; }
-  .lb-score {
-    font-size: 20px;
-    font-weight: 900;
-    background: linear-gradient(135deg, var(--gold), var(--teal));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Name entry screen */
-  .name-screen {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 24px;
-    text-align: center;
-  }
-  .name-screen h2 {
-    font-size: 26px;
-    font-weight: 900;
-    line-height: 1.3;
-    background: linear-gradient(135deg, #60CFFF, var(--gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .name-input {
-    width: 100%;
-    max-width: 320px;
-    background: var(--card);
-    border: 2px solid rgba(255,255,255,0.15);
-    border-radius: 16px;
-    color: var(--text);
-    font-family: 'Prompt', sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    padding: 16px 20px;
-    text-align: center;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .name-input:focus { border-color: var(--teal); }
-  .name-input::placeholder { color: var(--muted); }
-  .start-btn {
-    width: 100%;
-    max-width: 320px;
-    background: linear-gradient(135deg, var(--gold), #FF8C00);
-    border: none;
-    color: #1A1A00;
-    font-family: 'Prompt', sans-serif;
-    font-size: 20px;
-    font-weight: 900;
-    padding: 18px;
-    border-radius: 50px;
-    cursor: pointer;
-    box-shadow: 0 4px 24px rgba(244,185,66,0.5);
-    transition: transform 0.15s;
-  }
-  .start-btn:active { transform: scale(0.97); }
-
-  .big-icon { font-size: 72px; }
-
-  /* Confetti dots */
-  .confetti-wrap {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999;
-    overflow: hidden;
-  }
-  .dot {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    border-radius: 2px;
-    animation: fall linear forwards;
-  }
-  @keyframes fall {
-    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
-  }
-
-  /* section title */
-  .section-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding-bottom: 4px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  /* Tab nav */
-  .tab-nav {
-    display: flex;
-    background: var(--card);
-    border-radius: 16px;
-    padding: 4px;
-    gap: 4px;
-  }
-  .tab-btn {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-family: 'Prompt', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px 4px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .tab-btn.active {
-    background: linear-gradient(135deg, var(--teal), var(--blue));
-    color: white;
-  }
-
-  .tab-content { display: none; }
-  .tab-content.active { display: flex; flex-direction: column; gap: 12px; }
-
-  /* scrollbar */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
 </style>
 </head>
 <body>
-
 <div class="confetti-wrap" id="confetti"></div>
 
-<div class="container">
-  <div class="header">
-    <div class="header-badge">🎮 AI Sport Wheel</div>
-    <h1>Upskill AI for Sport & Research</h1>
-    <p>โรงเรียนกีฬาจังหวัดขอนแก่น • 23 มิถุนายน 2569</p>
+<!-- PAGE: WELCOME -->
+<div class="page show" id="pg-welcome">
+  <div class="logo-badge">🎯 AI Sport Quiz</div>
+  <div class="hero-emoji">🏆</div>
+  <h1 class="game-title">Upskill AI<br>Sport & Research</h1>
+  <p class="subtitle">ทดสอบความรู้ด้าน AI และกีฬา<br>10 ข้อสุ่มจากคลัง แข่งกันได้เลย!</p>
+  <div class="info-pills">
+    <div class="pill">📝 <strong>10 ข้อ</strong></div>
+    <div class="pill">⏱️ <strong>20 วิ/ข้อ</strong></div>
+    <div class="pill">🎯 <strong>ABCD + จริง/เท็จ</strong></div>
+    <div class="pill">🏅 <strong>Leaderboard</strong></div>
   </div>
+  <input class="name-box" id="nameInput" type="text" placeholder="ชื่อของคุณ..." maxlength="16">
+  <button class="btn-start" onclick="startQuiz()">🚀 เริ่มทำข้อสอบ!</button>
+</div>
 
-  <!-- SCREEN: Enter Name -->
-  <div class="screen active" id="screen-name">
-    <div class="name-screen">
-      <div class="big-icon">🎯</div>
-      <h2>ยินดีต้อนรับสู่<br>AI Sport Wheel!</h2>
-      <p style="color: var(--muted); font-size: 14px; max-width: 280px; line-height: 1.6;">
-        วงล้อจะสุ่มโจทย์ด้านกีฬาและ AI<br>แล้วให้ AI ตอบให้ทุกคนเลย!
-      </p>
-      <input class="name-input" id="nameInput" type="text" placeholder="ชื่อของคุณ..." maxlength="20">
-      <button class="start-btn" onclick="startGame()">🚀 เริ่มเลย!</button>
+<!-- PAGE: QUIZ -->
+<div class="page" id="pg-quiz">
+  <div class="quiz-header">
+    <div class="quiz-meta">
+      <span class="q-counter" id="qCounter">ข้อ 1 / 10</span>
+      <span class="q-score" id="qScore">0 คะแนน</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:10%"></div></div>
+    <div class="timer-wrap">
+      <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%;background:var(--teal)"></div></div>
+      <span class="timer-num" id="timerNum">20</span>
     </div>
   </div>
+  <div class="quiz-body" id="quizBody"></div>
+</div>
 
-  <!-- SCREEN: Main Game -->
-  <div class="screen" id="screen-game">
+<!-- PAGE: RESULT -->
+<div class="page" id="pg-result">
+  <div class="result-emoji-big" id="resultEmoji">🎉</div>
+  <div class="result-title" id="resultTitle">ยอดเยี่ยม!</div>
+  <div class="score-circle">
+    <div class="score-big" id="finalScore">0</div>
+    <div class="score-label">คะแนน</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-val" id="statCorrect">0</div><div class="stat-lbl">ตอบถูก</div></div>
+    <div class="stat-item"><div class="stat-val" id="statWrong" style="color:var(--pink)">0</div><div class="stat-lbl">ตอบผิด</div></div>
+    <div class="stat-item"><div class="stat-val" id="statAccuracy">0%</div><div class="stat-lbl">ความแม่นยำ</div></div>
+    <div class="stat-item"><div class="stat-val" id="statRank" style="color:var(--gold)">-</div><div class="stat-lbl">อันดับตอนนี้</div></div>
+  </div>
+  <button class="btn-lb" onclick="showBoard()">🏆 ดู Leaderboard</button>
+  <button class="btn-replay" onclick="replayQuiz()">🔄 เล่นอีกรอบ</button>
+</div>
 
-    <div class="stats-bar">
-      <div class="stat-card">
-        <div class="stat-num" id="statRounds">0</div>
-        <div class="stat-label">รอบที่แล้ว</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="statScore" style="color: var(--teal);">0</div>
-        <div class="stat-label">คะแนนของคุณ</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="statPlayer" style="color: var(--pink); font-size: 16px;">-</div>
-        <div class="stat-label">ผู้เล่น</div>
-      </div>
-    </div>
-
-    <div class="wheel-wrap">
-      <div class="wheel-outer">
-        <div class="pointer"></div>
-        <canvas id="wheelCanvas" width="300" height="300"></canvas>
-      </div>
-      <button class="spin-btn" id="spinBtn" onclick="spinWheel()">🎰 หมุนเลย!</button>
-    </div>
-
-    <div class="result-card" id="resultCard">
-      <span class="result-emoji" id="resultEmoji">🤖</span>
-      <div class="result-category" id="resultCategory">หมวด</div>
-      <div class="result-question" id="resultQuestion">คำถาม</div>
-      <div class="ai-answer-area">
-        <div class="ai-label" id="aiLabel">AI กำลังคิด...</div>
-        <div id="aiAnswer"></div>
-      </div>
-    </div>
-
-    <div class="challenge-card" id="challengeCard">
-      <div class="challenge-title">🏆 Challenge ของคุณ</div>
-      <div class="challenge-text" id="challengeText"></div>
-    </div>
-
-    <div class="btn-row" id="actionBtns" style="display:none;">
-      <button class="btn-secondary" onclick="skipRound()">⏭ ข้ามรอบ</button>
-      <button class="btn-primary" onclick="addScore()">✅ ตอบได้! +10</button>
-    </div>
-
-    <div class="tab-nav">
-      <button class="tab-btn active" onclick="switchTab('history')">📜 ประวัติ</button>
-      <button class="tab-btn" onclick="switchTab('board')">🏆 คะแนน</button>
-      <button class="tab-btn" onclick="switchTab('info')">ℹ️ วิธีเล่น</button>
-    </div>
-
-    <div class="tab-content active" id="tab-history">
-      <div class="section-title">รอบที่ผ่านมา</div>
-      <div class="history-list" id="historyList">
-        <div style="text-align:center; color: var(--muted); font-size: 14px; padding: 20px;">
-          กด 🎰 หมุนวงล้อเพื่อเริ่มเลย!
-        </div>
-      </div>
-    </div>
-
-    <div class="tab-content" id="tab-board">
-      <div class="section-title">กระดานคะแนน</div>
-      <div class="leaderboard" id="leaderboard">
-        <div style="text-align:center; color: var(--muted); font-size: 14px; padding: 20px;">
-          ยังไม่มีข้อมูลคะแนน
-        </div>
-      </div>
-    </div>
-
-    <div class="tab-content" id="tab-info">
-      <div class="section-title">วิธีเล่น</div>
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div class="history-item">
-          <span class="history-emoji">1️⃣</span>
-          <span class="history-q">กด <strong style="color:var(--gold)">🎰 หมุนเลย!</strong> เพื่อสุ่มหมวดคำถาม</span>
-        </div>
-        <div class="history-item">
-          <span class="history-emoji">2️⃣</span>
-          <span class="history-q"><strong style="color:var(--teal)">AI</strong> จะตอบคำถามนั้นให้ทุกคนฟัง</span>
-        </div>
-        <div class="history-item">
-          <span class="history-emoji">3️⃣</span>
-          <span class="history-q">กด <strong style="color:var(--green)">✅ ตอบได้!</strong> ถ้าตอบเพิ่มเติมได้หรือรู้เรื่องนั้น</span>
-        </div>
-        <div class="history-item">
-          <span class="history-emoji">4️⃣</span>
-          <span class="history-q">สะสมคะแนนแข่งกับเพื่อนในห้อง!</span>
-        </div>
-        <div class="history-item">
-          <span class="history-emoji">🎯</span>
-          <span class="history-q">มี <strong style="color:var(--gold)">6 หมวด</strong> ทั้ง AI, กีฬา, โภชนาการ, วิจัย, เทคโนโลยี และ Fun Facts!</span>
-        </div>
-      </div>
-    </div>
-
+<!-- PAGE: LEADERBOARD -->
+<div class="page" id="pg-board">
+  <div class="board-header">
+    <div style="font-size:48px">🏆</div>
+    <h2>Leaderboard</h2>
+    <p>AI Sport Quiz — Upskill AI for Sport & Research</p>
+    <p style="margin-top:4px;font-size:12px;opacity:.5">อัปเดตแบบ real-time</p>
+  </div>
+  <div class="board-list" id="boardList"></div>
+  <div class="board-footer">
+    <button class="btn-refresh" onclick="loadBoard()">🔄 รีเฟรชคะแนน</button>
+    <button class="btn-home" onclick="goHome()">🏠 กลับหน้าหลัก</button>
   </div>
 </div>
 
 <script>
-// ===== DATA =====
-const SEGMENTS = [
-  { label: 'AI\nเบสิก', emoji: '🤖', color: '#1A6B8A', glow: '#60CFFF', category: 'AI เบื้องต้น' },
-  { label: 'กีฬา\n& ร่างกาย', emoji: '🏃', color: '#1A6B3A', glow: '#22C55E', category: 'กีฬาและร่างกาย' },
-  { label: 'โภชนาการ\nนักกีฬา', emoji: '🥗', color: '#5C3A00', glow: '#F97316', category: 'โภชนาการ' },
-  { label: 'วิจัย\n& ข้อมูล', emoji: '📊', color: '#3A1A6B', glow: '#A78BFA', category: 'งานวิจัย' },
-  { label: 'AI\nTools', emoji: '🛠️', color: '#6B1A3A', glow: '#E8425A', category: 'AI Tools' },
-  { label: 'Fun\nFacts!', emoji: '⚡', color: '#5C5C00', glow: '#F4B942', category: 'Fun Facts' },
+// ===== QUESTION BANK =====
+const QBANK = [
+  // AI เบื้องต้น
+  {cat:'🤖 AI เบื้องต้น',type:'mc',q:'NotebookLM พัฒนาโดยบริษัทอะไร?',choices:['Microsoft','Google','OpenAI','Meta'],ans:1,exp:'NotebookLM พัฒนาโดย Google ใช้ฟรีผ่านบัญชี Google ได้เลย'},
+  {cat:'🤖 AI เบื้องต้น',type:'mc',q:'Claude เป็น AI ที่พัฒนาโดยบริษัทใด?',choices:['Google','OpenAI','Anthropic','Microsoft'],ans:2,exp:'Claude พัฒนาโดย Anthropic ใช้ฟรีที่ claude.ai'},
+  {cat:'🤖 AI เบื้องต้น',type:'tf',q:'ChatGPT สามารถวิเคราะห์ไฟล์ Excel และสร้างกราฟได้',ans:true,exp:'ChatGPT มีฟีเจอร์ Code Interpreter ที่วิเคราะห์ข้อมูลและสร้างกราฟได้'},
+  {cat:'🤖 AI เบื้องต้น',type:'mc',q:'Prompt Engineering คืออะไร?',choices:['การเขียนโค้ด AI','การออกแบบคำสั่งให้ AI','การฝึก AI ใหม่','การติดตั้ง AI'],ans:1,exp:'Prompt Engineering คือการเขียนคำสั่งที่ดีเพื่อให้ AI ตอบตรงกับที่ต้องการ'},
+  {cat:'🤖 AI เบื้องต้น',type:'tf',q:'AI Hallucination หมายถึงการที่ AI สร้างข้อมูลที่ไม่เป็นความจริง',ans:true,exp:'ถูกต้อง AI บางครั้งสร้างข้อมูลที่ดูน่าเชื่อถือแต่ผิดพลาด จึงต้องตรวจสอบเสมอ'},
+  {cat:'🤖 AI เบื้องต้น',type:'mc',q:'Julius AI เหมาะสำหรับงานประเภทใดมากที่สุด?',choices:['เขียนบทความ','วิเคราะห์ข้อมูลสถิติ','ออกแบบโลโก้','แปลภาษา'],ans:1,exp:'Julius AI เชี่ยวชาญการวิเคราะห์ข้อมูล สถิติ และสร้างกราฟแบบ drag & drop'},
+  {cat:'🤖 AI เบื้องต้น',type:'tf',q:'Grammarly ใช้ AI ในการตรวจสอบไวยากรณ์ภาษาอังกฤษ',ans:true,exp:'ถูกต้อง Grammarly ใช้ AI ตรวจภาษาอังกฤษ แนะนำการปรับปรุง และมีแผนฟรี'},
+  {cat:'🤖 AI เบื้องต้น',type:'mc',q:'เครื่องมือใดที่ใช้ค้นหางานวิจัยด้วยภาษาธรรมชาติได้?',choices:['Google Scholar','Consensus.app','Wikipedia','Canva'],ans:1,exp:'Consensus.app ใช้ AI ค้นหางานวิจัยจากคำถามภาษาธรรมชาติ และสรุปผลให้เลย'},
+
+  // กีฬาและวิทยาศาสตร์
+  {cat:'🏃 กีฬา & วิทยาศาสตร์',type:'mc',q:'Plyometric Training มุ่งเน้นพัฒนาสมรรถภาพด้านใดมากที่สุด?',choices:['ความอดทน','พลังและความเร็ว','ความยืดหยุ่น','ความแม่นยำ'],ans:1,exp:'Plyometric Training เช่น กระโดด Box Jump ช่วยพัฒนา Power และ Explosive Strength'},
+  {cat:'🏃 กีฬา & วิทยาศาสตร์',type:'tf',q:'VO2 Max คือค่าที่วัดความสามารถสูงสุดของร่างกายในการใช้ออกซิเจน',ans:true,exp:'ถูกต้อง VO2 Max เป็นตัวชี้วัดสมรรถภาพหัวใจและปอด นักกีฬา Endurance ต้องการค่านี้สูง'},
+  {cat:'🏃 กีฬา & วิทยาศาสตร์',type:'mc',q:'Warm-up ก่อนออกกำลังกายควรใช้เวลาอย่างน้อยกี่นาที?',choices:['2-3 นาที','5-10 นาที','10-15 นาที','20-30 นาที'],ans:2,exp:'ควร Warm-up อย่างน้อย 10-15 นาที เพื่อเพิ่มอุณหภูมิกล้ามเนื้อและลดความเสี่ยงบาดเจ็บ'},
+  {cat:'🏃 กีฬา & วิทยาศาสตร์',type:'tf',q:'การทดสอบ 12 นาววิ่ง (Cooper Test) ใช้วัดความอดทนของระบบหัวใจและปอด',ans:true,exp:'ถูกต้อง Cooper Test ที่พัฒนาโดย Dr. Kenneth Cooper วัด VO2 Max โดยประมาณ'},
+  {cat:'🏃 กีฬา & วิทยาศาสตร์',type:'mc',q:'DOMS ย่อมาจากอะไร และเกิดขึ้นหลังออกกำลังกายกี่ชั่วโมง?',choices:['อาการปวดกล้ามเนื้อทันที','อาการปวดกล้ามเนื้อล่าช้า 24-72 ชม.','การบาดเจ็บกล้ามเนื้อ','ภาวะกล้ามเนื้อเป็นตะคริว'],ans:1,exp:'DOMS = Delayed Onset Muscle Soreness ปวดกล้ามเนื้อล่าช้า 24-72 ชม.หลังออกกำลังกาย'},
+  {cat:'🏃 กีฬา & วิทยาศาสตร์',type:'tf',q:'นักกีฬาควรดื่มน้ำก่อนออกกำลังกาย ไม่ใช่แค่ระหว่างออกกำลังกาย',ans:true,exp:'ถูกต้อง ควรดื่มน้ำ 500ml ก่อนออกกำลัง 2 ชั่วโมง และดื่มทุก 15-20 นาทีระหว่างออกกำลัง'},
+  {cat:'🏃 กีฬา & วิทยาศาสตร์',type:'mc',q:'Body Composition ในนักกีฬาวัดอะไร?',choices:['ส่วนสูงและน้ำหนัก','สัดส่วนมวลกล้ามเนื้อต่อไขมัน','ความดันโลหิต','อัตราการเต้นหัวใจ'],ans:1,exp:'Body Composition วิเคราะห์สัดส่วนกล้ามเนื้อ ไขมัน กระดูก สำคัญกว่าน้ำหนักเพียงอย่างเดียว'},
+
+  // โภชนาการ
+  {cat:'🥗 โภชนาการ',type:'mc',q:'นักกีฬาควรได้รับ Protein กี่กรัมต่อน้ำหนักตัว 1 กิโลกรัมต่อวัน?',choices:['0.5-0.8 g/kg','1.2-2.0 g/kg','3.0-4.0 g/kg','5.0 g/kg ขึ้นไป'],ans:1,exp:'นักกีฬาควรได้รับ Protein 1.2-2.0 g/kg/วัน เพื่อซ่อมแซมและสร้างกล้ามเนื้อ'},
+  {cat:'🥗 โภชนาการ',type:'tf',q:'Carbohydrate เป็นแหล่งพลังงานหลักสำหรับนักกีฬา Endurance',ans:true,exp:'ถูกต้อง Carb เป็นเชื้อเพลิงหลักในกีฬาความอดทน ร่างกายเก็บเป็น Glycogen ในกล้ามเนื้อ'},
+  {cat:'🥗 โภชนาการ',type:'mc',q:'ควรรับประทานอาหารมื้อหนักก่อนแข่งขันอย่างน้อยกี่ชั่วโมง?',choices:['30 นาที','1 ชั่วโมง','2-3 ชั่วโมง','5-6 ชั่วโมง'],ans:2,exp:'ควรรับประทานมื้อหนักอย่างน้อย 2-3 ชั่วโมงก่อนแข่ง เพื่อให้ย่อยสลายและไม่รบกวนการเล่น'},
+  {cat:'🥗 โภชนาการ',type:'tf',q:'การดื่ม Isotonic Drink ระหว่างออกกำลังกายสั้นๆ ไม่เกิน 30 นาที มีประโยชน์มากกว่าน้ำเปล่า',ans:false,exp:'ผิด สำหรับการออกกำลังกายสั้นๆ น้ำเปล่าเพียงพอ Isotonic จำเป็นเมื่อออกกำลังกายนานกว่า 60-90 นาที'},
+
+  // AI Tools
+  {cat:'🛠️ AI Tools',type:'mc',q:'Canva Magic Design ทำอะไรได้?',choices:['แก้ไขรูปถ่าย','สร้างดีไซน์จาก Prompt ข้อความ','เขียนโค้ด','แปลภาษา'],ans:1,exp:'Canva Magic Design สร้างดีไซน์สวยงามจากการพิมพ์อธิบายสิ่งที่ต้องการ'},
+  {cat:'🛠️ AI Tools',type:'tf',q:'NotebookLM สามารถวิเคราะห์ไฟล์ PDF ที่เราอัปโหลดได้โดยตรง',ans:true,exp:'ถูกต้อง NotebookLM รับ PDF, Google Docs, YouTube URL และสามารถถาม-ตอบเกี่ยวกับเนื้อหาได้'},
+  {cat:'🛠️ AI Tools',type:'mc',q:'QuillBot ใช้สำหรับงานประเภทใด?',choices:['วิเคราะห์ข้อมูล','สร้างภาพ','Paraphrase เปลี่ยนสำนวนข้อความ','ทำ Presentation'],ans:2,exp:'QuillBot เชี่ยวชาญการ Paraphrase หรือเปลี่ยนสำนวนข้อความในงานวิชาการ'},
+  {cat:'🛠️ AI Tools',type:'tf',q:'Google Gemini สามารถเชื่อมต่อกับ Google Sheets เพื่อวิเคราะห์ข้อมูลได้',ans:true,exp:'ถูกต้อง Gemini ใน Google Workspace ช่วยวิเคราะห์ข้อมูลใน Sheets ได้โดยตรง'},
+
+  // งานวิจัย
+  {cat:'📊 งานวิจัย',type:'mc',q:'Literature Review คืออะไร?',choices:['บทสรุปผู้บริหาร','การทบทวนงานวิจัยที่เกี่ยวข้อง','ผลการทดลอง','วิธีการวิจัย'],ans:1,exp:'Literature Review คือการทบทวนและสรุปงานวิจัยที่เกี่ยวข้อง เพื่อเป็นฐานของงานวิจัยใหม่'},
+  {cat:'📊 งานวิจัย',type:'tf',q:'Abstract ควรมีความยาวประมาณ 250-300 คำ',ans:true,exp:'ถูกต้อง Abstract มาตรฐานทั่วไปอยู่ที่ 150-300 คำ ขึ้นกับแต่ละวารสาร'},
+  {cat:'📊 งานวิจัย',type:'mc',q:'IMRaD Structure ในงานวิจัยหมายถึงอะไร?',choices:['Introduction, Method, Results, Discussion','Index, Map, Range, Data','Initial, Main, Review, Analysis','Input, Model, Report, Design'],ans:0,exp:'IMRaD คือโครงสร้างมาตรฐานงานวิจัย: Introduction, Methods, Results, Discussion'},
+  {cat:'📊 งานวิจัย',type:'tf',q:'ค่า p<0.05 หมายความว่าผลการวิจัยมีนัยสำคัญทางสถิติ',ans:true,exp:'ถูกต้อง p<0.05 หมายถึงมีโอกาสน้อยกว่า 5% ที่ผลจะเกิดจากความบังเอิญ'},
 ];
 
-const QUESTIONS = {
-  'AI เบื้องต้น': [
-    { q: 'AI คืออะไร และแตกต่างจากโปรแกรมทั่วไปอย่างไร?', challenge: 'บอกตัวอย่าง AI ที่คุณเคยใช้ในชีวิตประจำวัน 3 อย่าง' },
-    { q: 'ChatGPT และ Claude ต่างกันอย่างไร ใช้งานแบบไหน?', challenge: 'ลองพิมพ์ Prompt ขอแผนซ้อมนักกีฬา 1 ประโยคตอนนี้เลย!' },
-    { q: 'AI สามารถช่วยงานครูกีฬาได้อย่างไรบ้าง?', challenge: 'เลือก 1 งานในสัปดาห์นี้ที่คิดว่า AI ช่วยได้ แล้วบอกเพื่อนข้างๆ' },
-    { q: 'Prompt ที่ดีควรมีองค์ประกอบอะไรบ้าง?', challenge: 'เขียน Prompt ขอแผนอบอุ่นร่างกาย 10 นาทีสำหรับนักกีฬาวอลเลย์บอล' },
-    { q: 'AI Hallucination คืออะไร และเราป้องกันได้อย่างไร?', challenge: 'บอกวิธีที่คุณจะตรวจสอบข้อมูลที่ AI ให้มา ก่อนนำไปใช้งานจริง' },
-  ],
-  'กีฬาและร่างกาย': [
-    { q: 'Warm-up ก่อนออกกำลังกายสำคัญอย่างไร ควรใช้เวลากี่นาที?', challenge: 'สาธิต Warm-up ท่าเดียวให้เพื่อนข้างๆ ดูเลย! 30 วินาที' },
-    { q: 'VO2 Max คืออะไร และวัดได้อย่างไรในนักกีฬา?', challenge: 'บอกว่านักกีฬาชนิดใดในทีมของคุณที่ต้องการ VO2 Max สูงที่สุด' },
-    { q: 'Recovery time หลังออกกำลังกายหนักควรเป็นเท่าไหร่?', challenge: 'เล่าให้ฟังว่าปกติคุณแนะนำนักกีฬาเรื่อง recovery อย่างไร' },
-    { q: 'Plyometric training คืออะไร เหมาะกับกีฬาอะไรบ้าง?', challenge: 'ยกตัวอย่าง Plyometric 2 ท่าที่คุณเคยสอนนักกีฬา' },
-    { q: 'การทดสอบสมรรถภาพร่างกายที่นิยมในไทยมีอะไรบ้าง?', challenge: 'บอกรายการทดสอบที่โรงเรียนของคุณใช้อยู่ และผลลัพธ์ที่ต้องการ' },
-  ],
-  'โภชนาการ': [
-    { q: 'นักกีฬาควรกินอาหารอย่างไรก่อนแข่งขัน 2-3 ชั่วโมง?', challenge: 'ออกแบบเมนูอาหารก่อนแข่ง 1 มื้อ สำหรับนักกีฬาของคุณ' },
-    { q: 'Carbohydrate loading คืออะไร ใช้ในกีฬาประเภทไหน?', challenge: 'บอกว่านักกีฬาของคุณควรทำ Carb loading ก่อนแข่งกี่วัน' },
-    { q: 'Protein ที่นักกีฬาควรได้รับต่อวันคือเท่าไหร่?', challenge: 'คำนวณ Protein ที่นักกีฬา 60 กิโลควรได้รับต่อวัน พร้อมตัวอย่างอาหาร' },
-    { q: 'การดื่มน้ำระหว่างออกกำลังกายควรทำอย่างไร?', challenge: 'บอกแผนการดื่มน้ำสำหรับนักกีฬาที่ซ้อม 2 ชั่วโมงในอากาศร้อน' },
-    { q: 'Supplement ที่นักกีฬาไทยนิยมใช้มีอะไรบ้าง และมีข้อควรระวังอะไร?', challenge: 'แนะนำ Supplement 1 ชนิดที่คุณคิดว่าจำเป็นที่สุดสำหรับนักกีฬาของคุณ' },
-  ],
-  'งานวิจัย': [
-    { q: 'NotebookLM ช่วยงานวิจัยได้อย่างไร ต่างจาก Google ปกติอย่างไร?', challenge: 'บอกว่าคุณอยากให้ NotebookLM ช่วยวิเคราะห์งานวิจัยด้านอะไร' },
-    { q: 'การเขียน Abstract ที่ดีควรมีองค์ประกอบอะไรบ้าง?', challenge: 'ลองเขียน Abstract 2 ประโยคแรกของงานวิจัยที่คุณสนใจ' },
-    { q: 'Julius AI ช่วยวิเคราะห์ข้อมูลกีฬาได้อย่างไร?', challenge: 'บอกว่าข้อมูลชุดไหนของนักกีฬาคุณอยากให้ AI ช่วยวิเคราะห์' },
-    { q: 'Literature Review คืออะไร AI ช่วยได้แค่ไหน?', challenge: 'บอกหัวข้อวิจัยที่คุณสนใจทำ และ AI จะช่วยหาข้อมูลให้ได้อย่างไร' },
-    { q: 'ความแตกต่างระหว่างงานวิจัยเชิงปริมาณและเชิงคุณภาพคืออะไร?', challenge: 'บอกว่างานวิจัยของคุณส่วนใหญ่เป็นแบบไหน และทำไม' },
-  ],
-  'AI Tools': [
-    { q: 'Canva AI ช่วยสร้าง Infographic ได้อย่างไร ใช้ง่ายแค่ไหน?', challenge: 'บอกว่าคุณอยากสร้าง Infographic เรื่องอะไรเป็นอันดับแรก' },
-    { q: 'Google Gemini ต่างจาก ChatGPT อย่างไร ใช้คู่กับ Sheets ได้ยังไง?', challenge: 'บอก 1 งานที่คุณอยากให้ Gemini ช่วยทำใน Google Sheets' },
-    { q: 'Grammarly ช่วยตรวจภาษาอังกฤษในงานวิจัยได้อย่างไร?', challenge: 'ลองพิมพ์ประโยคภาษาอังกฤษ 1 ประโยคเกี่ยวกับกีฬา แล้ว Grammarly ตรวจให้' },
-    { q: 'เครื่องมือ AI ฟรีที่ดีที่สุดสำหรับครูกีฬาคืออะไร และทำไม?', challenge: 'โหวต! ยกมือ: ใครอยากใช้ NotebookLM / Julius AI / Canva มากที่สุด?' },
-    { q: 'Consensus.app ช่วยค้นงานวิจัยด้านกีฬาได้อย่างไร?', challenge: 'ลองค้น Consensus ด้วยคำถาม เกี่ยวกับกีฬาที่คุณสอน แล้วดูผลลัพธ์' },
-  ],
-  'Fun Facts': [
-    { q: 'รู้ไหม? AI สามารถทำนายผลการแข่งขันกีฬาได้แม่นยำแค่ไหน?', challenge: 'ถ้าคุณมี AI ทำนายผลการแข่งขัน จะใช้ข้อมูลอะไรป้อนให้ AI บ้าง?' },
-    { q: 'กีฬาไทยชนิดไหนที่คุณคิดว่า AI จะมาช่วยพัฒนาได้มากที่สุด?', challenge: 'ทั้งห้องโหวตพร้อมกัน: กีฬาของใครที่ AI จะช่วยได้มากที่สุด?' },
-    { q: 'นักกีฬาระดับโลกอย่าง Roger Federer ใช้ข้อมูลและ AI อย่างไรในการฝึก?', challenge: 'บอก 1 ข้อมูลที่คุณอยากเก็บจากนักกีฬาของคุณแต่ยังไม่ได้เก็บ' },
-    { q: 'AI ช่วยวิเคราะห์ท่าทางการเล่นกีฬาจากวิดีโอได้อย่างไร?', challenge: 'ถ้ามีกล้อง AI วิเคราะห์ท่าทาง คุณอยากให้ AI สังเกตอะไรในนักกีฬาของคุณ?' },
-    { q: 'เครื่องมือ Wearable Technology ในวงการกีฬาที่ใช้ AI มีอะไรบ้าง?', challenge: 'บอก Wearable 1 ชิ้นที่คุณอยากให้นักกีฬาของคุณใช้ และทำไม' },
-  ],
-};
-
 // ===== STATE =====
-let playerName = '';
-let score = 0;
-let rounds = 0;
-let history = [];
-let scores = {};
-let isSpinning = false;
-let currentQuestion = null;
+const STORAGE_KEY = 'aisportquiz_scores_v1';
+let playerName = '', questions = [], current = 0, score = 0, correct = 0, timer = null, answered = false;
 
-// ===== WHEEL DRAWING =====
-function drawWheel(rotation = 0) {
-  const canvas = document.getElementById('wheelCanvas');
-  const ctx = canvas.getContext('2d');
-  const cx = 150, cy = 150, r = 146;
-  const n = SEGMENTS.length;
-  const arc = (Math.PI * 2) / n;
+// ===== UTILS =====
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5) }
+function $(id){ return document.getElementById(id) }
+function showPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('show')); $(id).classList.add('show') }
 
-  ctx.clearRect(0, 0, 300, 300);
-
-  SEGMENTS.forEach((seg, i) => {
-    const start = rotation + i * arc - Math.PI / 2;
-    const end = start + arc;
-
-    // Slice
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, start, end);
-    ctx.closePath();
-    ctx.fillStyle = seg.color;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // Glow ring segment
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, start, end);
-    ctx.closePath();
-    ctx.strokeStyle = seg.glow + '44';
-    ctx.lineWidth = 6;
-    ctx.stroke();
-
-    // Text
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(start + arc / 2);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = 'bold 13px Prompt, sans-serif';
-    ctx.shadowColor = 'rgba(0,0,0,0.6)';
-    ctx.shadowBlur = 4;
-    const lines = seg.label.split('\n');
-    lines.forEach((line, li) => {
-      ctx.fillText(line, r - 10, (li - (lines.length - 1) / 2) * 17);
-    });
-    // Emoji
-    ctx.font = '20px serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(seg.emoji, r - 120, 6);
-    ctx.restore();
-  });
-
-  // Center circle
-  ctx.beginPath();
-  ctx.arc(cx, cy, 22, 0, Math.PI * 2);
-  ctx.fillStyle = '#0A1628';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.3)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.font = 'bold 14px Prompt';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('🎯', cx, cy);
+// ===== SCORE STORAGE =====
+function saveScore(name, pts, correct){
+  let scores = JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+  scores = scores.filter(s=>s.name!==name);
+  scores.push({name, pts, correct, time: Date.now()});
+  scores.sort((a,b)=>b.pts-a.pts);
+  if(scores.length>50) scores=scores.slice(0,50);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(scores));
+  return scores.findIndex(s=>s.name===name)+1;
 }
 
-// ===== SPIN =====
-async function spinWheel() {
-  if (isSpinning) return;
-  isSpinning = true;
-
-  const btn = document.getElementById('spinBtn');
-  btn.disabled = true;
-  btn.textContent = '🌀 กำลังหมุน...';
-
-  document.getElementById('resultCard').classList.remove('show');
-  document.getElementById('challengeCard').classList.remove('show');
-  document.getElementById('actionBtns').style.display = 'none';
-
-  // Pick random segment
-  const targetIdx = Math.floor(Math.random() * SEGMENTS.length);
-  const arc = (Math.PI * 2) / SEGMENTS.length;
-  const totalSpins = (5 + Math.random() * 5) * Math.PI * 2;
-  const targetAngle = totalSpins - targetIdx * arc;
-
-  const duration = 3500 + Math.random() * 1000;
-  const start = performance.now();
-  let currentRot = 0;
-
-  function easeOut(t) {
-    return 1 - Math.pow(1 - t, 4);
-  }
-
-  function animate(now) {
-    const elapsed = now - start;
-    const t = Math.min(elapsed / duration, 1);
-    currentRot = easeOut(t) * targetAngle;
-    drawWheel(currentRot);
-    if (t < 1) {
-      requestAnimationFrame(animate);
-    } else {
-      drawWheel(currentRot);
-      onSpinEnd(targetIdx);
-    }
-  }
-  requestAnimationFrame(animate);
+function getScores(){
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
 }
 
-async function onSpinEnd(idx) {
-  const seg = SEGMENTS[idx];
-  const qList = QUESTIONS[seg.category];
-  const qItem = qList[Math.floor(Math.random() * qList.length)];
-  currentQuestion = { seg, qItem };
-
-  rounds++;
-  document.getElementById('statRounds').textContent = rounds;
-
-  // Show result card
-  const card = document.getElementById('resultCard');
-  document.getElementById('resultEmoji').textContent = seg.emoji;
-  document.getElementById('resultCategory').textContent = seg.category;
-  document.getElementById('resultQuestion').textContent = qItem.q;
-  document.getElementById('aiAnswer').innerHTML = '';
-  document.getElementById('aiLabel').innerHTML = '<span style="color:var(--teal)">●</span> AI กำลังคิด...';
-  card.classList.add('show');
-
-  // Scroll to result
-  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  // Call AI
-  await fetchAIAnswer(seg, qItem);
+// ===== WELCOME =====
+function startQuiz(){
+  const n = $('nameInput').value.trim();
+  if(!n){ $('nameInput').focus(); $('nameInput').style.borderColor='var(--pink)'; return; }
+  playerName = n;
+  score = 0; correct = 0; current = 0; answered = false;
+  questions = shuffle(QBANK).slice(0,10);
+  showPage('pg-quiz');
+  renderQuestion();
 }
+$('nameInput').addEventListener('keydown', e=>{ if(e.key==='Enter') startQuiz(); });
 
-async function fetchAIAnswer(seg, qItem) {
-  const prompt = `คุณเป็นวิทยากรด้าน AI และวิทยาศาสตร์การกีฬา กำลังอธิบายให้ครูกีฬาและนักวิจัยฟังในการอบรม
-ตอบคำถามต่อไปนี้ให้กระชับ สนุก และเข้าใจง่าย ใน 3-4 ประโยค ใช้ภาษาไทยเป็นกันเอง อาจมีอีโมจิประกอบบ้าง:
+// ===== QUIZ =====
+function renderQuestion(){
+  const q = questions[current];
+  $('qCounter').textContent = `ข้อ ${current+1} / 10`;
+  $('qScore').textContent = `${score} คะแนน`;
+  $('progressFill').style.width = `${(current/10)*100}%`;
 
-คำถาม: ${qItem.q}
-หมวด: ${seg.category}`;
-
-  const answerDiv = document.getElementById('aiAnswer');
-  const label = document.getElementById('aiLabel');
-  label.innerHTML = '<span style="color:var(--teal); animation: pulse 1.5s infinite; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--teal); margin-right:6px;"></span> AI กำลังตอบ...';
-
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: prompt }]
-      })
-    });
-    const data = await res.json();
-    const text = data.content?.[0]?.text || 'ขอโทษนะครับ AI ไม่สามารถตอบได้ในขณะนี้';
-
-    // Typewriter effect
-    label.innerHTML = '🤖 คำตอบจาก AI';
-    answerDiv.innerHTML = '';
-    let i = 0;
-    const cursor = '<span class="typing-cursor"></span>';
-
-    function typeChar() {
-      if (i < text.length) {
-        answerDiv.innerHTML = text.slice(0, i + 1) + cursor;
-        i++;
-        setTimeout(typeChar, 18);
-      } else {
-        answerDiv.innerHTML = text;
-        showChallenge();
-      }
-    }
-    typeChar();
-
-  } catch (e) {
-    label.innerHTML = '🤖 คำตอบ (Offline)';
-    const fallback = getOfflineAnswer(seg.category, qItem.q);
-    answerDiv.innerHTML = fallback;
-    showChallenge();
-  }
-}
-
-function getOfflineAnswer(category, q) {
-  const answers = {
-    'AI เบื้องต้น': 'AI หรือ Artificial Intelligence คือระบบที่เรียนรู้และตัดสินใจได้จากข้อมูล 🤖 ต่างจากโปรแกรมทั่วไปตรงที่มันปรับตัวได้เองโดยไม่ต้องเขียนคำสั่งทุกอย่าง วันนี้เราจะใช้ AI เพื่อช่วยงานวิจัยและการสอนกีฬาให้ง่ายและเร็วขึ้นครับ! ⚡',
-    'กีฬาและร่างกาย': 'การอบอุ่นร่างกายช่วยเพิ่มอุณหภูมิกล้ามเนื้อ ทำให้ยืดหยุ่นขึ้น ลดความเสี่ยงบาดเจ็บได้ถึง 50%! 🏃 ควรใช้เวลา 10-15 นาที เริ่มจากการเคลื่อนไหวเบาๆ แล้วค่อยเพิ่มความเข้มข้น วิทยาศาสตร์พิสูจน์แล้วว่า warm-up ที่ดีช่วยเพิ่มประสิทธิภาพได้ถึง 20% ครับ!',
-    'โภชนาการ': 'ก่อนแข่งขัน 2-3 ชั่วโมง ควรกินคาร์โบไฮเดรตเชิงซ้อน เช่น ข้าวกล้อง ขนมปังโฮลวีต 🍚 หลีกเลี่ยงอาหารมันหรือย่อยยาก ดื่มน้ำให้เพียงพอ ไม่ควรกินจนอิ่มมากเกินไป เพราะจะทำให้เลือดไปเลี้ยงระบบย่อยอาหารแทนที่กล้ามเนื้อครับ! 💪',
-    'งานวิจัย': 'NotebookLM คือ AI จาก Google ที่ให้เราอัปโหลดเอกสารแล้วถามได้เลย 📚 ต่างจาก Google ทั่วไปตรงที่มันอ่านและวิเคราะห์เฉพาะไฟล์ที่เราป้อนเข้าไป ไม่ค้นจากอินเทอร์เน็ต ทำให้ผลลัพธ์แม่นยำและเชื่อถือได้มากกว่าสำหรับงานวิจัยครับ! 🎯',
-    'AI Tools': 'Canva AI ช่วยสร้าง Infographic ได้ง่ายมาก 🎨 แค่พิมพ์บอกว่าอยากได้อะไร AI จะออกแบบให้ทันที เราแค่ปรับสีและข้อความตามต้องการ ใช้เวลาไม่ถึง 10 นาทีก็ได้ Infographic มืออาชีพแล้วครับ! เหมาะมากสำหรับทำคู่มือนักกีฬาหรือรายงานผลวิจัย ✨',
-    'Fun Facts': 'เป็นเรื่องน่าตื่นเต้นมากเลยครับ! 🌟 AI ในวงการกีฬาพัฒนาไปเร็วมากในช่วง 5 ปีที่ผ่านมา ทีมชาติหลายทั่วโลกใช้ AI วิเคราะห์การเล่น ทำนายการบาดเจ็บ และวางแผนฝึกซ้อมแบบ personalized สำหรับนักกีฬาแต่ละคน เราในฐานะครูกีฬาไทยก็เริ่มใช้ได้เลยวันนี้ครับ! 🏆'
+  const catColors = {
+    '🤖 AI เบื้องต้น':'rgba(59,130,246,.2)',
+    '🏃 กีฬา & วิทยาศาสตร์':'rgba(34,197,94,.2)',
+    '🥗 โภชนาการ':'rgba(249,115,22,.2)',
+    '🛠️ AI Tools':'rgba(168,85,247,.2)',
+    '📊 งานวิจัย':'rgba(244,185,66,.2)',
   };
-  return answers[category] || 'AI มีประโยชน์มากสำหรับงานของเราครับ! วันนี้เราจะเรียนรู้วิธีใช้งานร่วมกัน 🚀';
-}
 
-function showChallenge() {
-  const { qItem } = currentQuestion;
-  document.getElementById('challengeText').textContent = qItem.challenge;
-  document.getElementById('challengeCard').classList.add('show');
-  document.getElementById('actionBtns').style.display = 'flex';
+  let choicesHTML = '';
+  if(q.type === 'mc'){
+    const letters = ['A','B','C','D'];
+    choicesHTML = `<div class="choices">${q.choices.map((c,i)=>`
+      <button class="choice-btn" data-letter="${letters[i]}" data-idx="${i}" onclick="answerMC(${i})">
+        <span class="choice-letter">${letters[i]}</span>
+        <span>${c}</span>
+      </button>`).join('')}</div>`;
+  } else {
+    choicesHTML = `<div class="tf-choices">
+      <button class="tf-btn" onclick="answerTF(true)"><span class="tf-emoji">✅</span>ถูก</button>
+      <button class="tf-btn" onclick="answerTF(false)"><span class="tf-emoji">❌</span>ผิด</button>
+    </div>`;
+  }
 
-  const btn = document.getElementById('spinBtn');
-  btn.disabled = false;
-  btn.textContent = '🎰 หมุนรอบต่อไป!';
-  isSpinning = false;
-}
-
-function addScore() {
-  score += 10;
-  document.getElementById('statScore').textContent = score;
-  scores[playerName] = (scores[playerName] || 0) + 10;
-  addHistory(true);
-  updateLeaderboard();
-  launchConfetti();
-  document.getElementById('actionBtns').style.display = 'none';
-  document.getElementById('challengeCard').classList.remove('show');
-}
-
-function skipRound() {
-  addHistory(false);
-  document.getElementById('actionBtns').style.display = 'none';
-  document.getElementById('challengeCard').classList.remove('show');
-}
-
-function addHistory(scored) {
-  if (!currentQuestion) return;
-  const { seg, qItem } = currentQuestion;
-  const list = document.getElementById('historyList');
-  if (list.querySelector('.empty-msg')) list.innerHTML = '';
-
-  const item = document.createElement('div');
-  item.className = 'history-item';
-  item.innerHTML = `
-    <span class="history-emoji">${seg.emoji}</span>
-    <span class="history-q" style="flex:1;">
-      <strong style="color:${seg.glow}; font-size:11px;">${seg.category}</strong><br>
-      ${qItem.q.slice(0, 50)}${qItem.q.length > 50 ? '...' : ''}
-    </span>
-    <span style="font-size:18px;">${scored ? '✅' : '⏭'}</span>
+  $('quizBody').innerHTML = `
+    <span class="category-badge" style="background:${catColors[q.cat]||'rgba(255,255,255,.1)'}; color:var(--text)">${q.cat}</span>
+    <div class="q-text">${q.q}</div>
+    <div class="q-type-badge">${q.type==='mc'?'📝 เลือก 1 คำตอบ':'✅ จริง / เท็จ'}</div>
+    ${choicesHTML}
+    <div class="feedback-box" id="feedbackBox"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">${current<9?'ข้อถัดไป ➡️':'ดูผลลัพธ์ 🏆'}</button>
   `;
-  list.prepend(item);
-  history.push({ seg, qItem, scored });
+
+  answered = false;
+  startTimer();
 }
 
-function updateLeaderboard() {
-  const board = document.getElementById('leaderboard');
-  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-  if (sorted.length === 0) { board.innerHTML = '<div style="text-align:center;color:var(--muted);padding:20px;">ยังไม่มีคะแนน</div>'; return; }
-  const rankClass = ['gold', 'silver', 'bronze'];
-  const rankLabel = ['🥇', '🥈', '🥉'];
-  board.innerHTML = sorted.slice(0, 10).map(([name, sc], i) => `
-    <div class="lb-item" style="${name === playerName ? 'border-color:var(--teal);' : ''}">
-      <span class="lb-rank ${rankClass[i] || ''}">${rankLabel[i] || (i + 1)}</span>
-      <span class="lb-name">${name}${name === playerName ? ' 👤' : ''}</span>
-      <span class="lb-score">${sc}</span>
-    </div>
-  `).join('');
+let timeLeft = 20;
+function startTimer(){
+  clearInterval(timer);
+  timeLeft = 20;
+  updateTimerUI();
+  timer = setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft<=0){ clearInterval(timer); timeoutAnswer(); }
+  }, 1000);
 }
 
-function switchTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach((b, i) => {
-    const tabs = ['history', 'board', 'info'];
-    b.classList.toggle('active', tabs[i] === tab);
+function updateTimerUI(){
+  const pct = (timeLeft/20)*100;
+  const color = timeLeft>10?'var(--green)':timeLeft>5?'var(--gold)':'var(--pink)';
+  $('timerFill').style.width = pct+'%';
+  $('timerFill').style.background = color;
+  $('timerNum').textContent = timeLeft;
+  $('timerNum').style.color = color;
+}
+
+function timeoutAnswer(){
+  if(answered) return;
+  answered = true;
+  const q = questions[current];
+  showFeedback(false, '⏰ หมดเวลา!', q.exp);
+  revealAnswer(q);
+  disableChoices();
+  $('nextBtn').classList.add('show');
+}
+
+function answerMC(idx){
+  if(answered) return;
+  answered = true;
+  clearInterval(timer);
+  const q = questions[current];
+  const isCorrect = idx === q.ans;
+  const pts = isCorrect ? Math.max(10, timeLeft*5) : 0;
+  if(isCorrect){ score+=pts; correct++; }
+
+  // Style buttons
+  document.querySelectorAll('.choice-btn').forEach((btn,i)=>{
+    btn.disabled = true;
+    if(i===q.ans) btn.classList.add('correct');
+    else if(i===idx && !isCorrect) btn.classList.add('wrong');
   });
-  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-  document.getElementById(`tab-${tab}`).classList.add('active');
-  if (tab === 'board') updateLeaderboard();
+
+  showFeedback(isCorrect, isCorrect?`✅ ถูกต้อง! +${pts} คะแนน`:'❌ ผิด!', q.exp);
+  if(isCorrect) confetti();
+  $('qScore').textContent = `${score} คะแนน`;
+  $('nextBtn').classList.add('show');
 }
 
-function startGame() {
-  const input = document.getElementById('nameInput').value.trim();
-  if (!input) { document.getElementById('nameInput').focus(); document.getElementById('nameInput').style.borderColor = 'var(--pink)'; return; }
-  playerName = input;
-  scores[playerName] = 0;
-  document.getElementById('statPlayer').textContent = playerName.slice(0, 8);
-  document.getElementById('screen-name').classList.remove('active');
-  document.getElementById('screen-game').classList.add('active');
-  drawWheel(0);
+function answerTF(val){
+  if(answered) return;
+  answered = true;
+  clearInterval(timer);
+  const q = questions[current];
+  const isCorrect = val === q.ans;
+  const pts = isCorrect ? Math.max(10, timeLeft*5) : 0;
+  if(isCorrect){ score+=pts; correct++; }
+
+  document.querySelectorAll('.tf-btn').forEach(btn=>{
+    btn.disabled = true;
+    const btnVal = btn.textContent.includes('ถูก');
+    if(btnVal===q.ans) btn.classList.add('correct');
+    else if(btnVal===val && !isCorrect) btn.classList.add('wrong');
+  });
+
+  showFeedback(isCorrect, isCorrect?`✅ ถูกต้อง! +${pts} คะแนน`:'❌ ผิด!', q.exp);
+  if(isCorrect) confetti();
+  $('qScore').textContent = `${score} คะแนน`;
+  $('nextBtn').classList.add('show');
 }
 
-function launchConfetti() {
-  const wrap = document.getElementById('confetti');
-  const colors = ['#F4B942', '#22C55E', '#60CFFF', '#E8425A', '#A78BFA', '#F97316'];
-  for (let i = 0; i < 40; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'dot';
-    dot.style.cssText = `
-      left: ${Math.random() * 100}%;
-      top: ${-10 + Math.random() * 20}px;
-      background: ${colors[Math.floor(Math.random() * colors.length)]};
-      width: ${6 + Math.random() * 8}px;
-      height: ${6 + Math.random() * 8}px;
-      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
-      animation-duration: ${1.5 + Math.random() * 2}s;
-      animation-delay: ${Math.random() * 0.5}s;
-    `;
-    wrap.appendChild(dot);
-    setTimeout(() => dot.remove(), 4000);
+function revealAnswer(q){
+  if(q.type==='mc'){
+    document.querySelectorAll('.choice-btn').forEach((btn,i)=>{
+      btn.disabled=true;
+      if(i===q.ans) btn.classList.add('reveal');
+    });
+  } else {
+    document.querySelectorAll('.tf-btn').forEach(btn=>{
+      btn.disabled=true;
+      const btnVal = btn.textContent.includes('ถูก');
+      if(btnVal===q.ans) btn.classList.add('reveal');
+    });
   }
 }
 
-// Enter key to start
-document.getElementById('nameInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') startGame();
-});
+function disableChoices(){
+  document.querySelectorAll('.choice-btn,.tf-btn').forEach(b=>b.disabled=true);
+}
 
-// Init draw placeholder
-setTimeout(() => {
-  if (document.getElementById('screen-game').classList.contains('active')) drawWheel(0);
-}, 100);
+function showFeedback(isCorrect, title, exp){
+  const fb = $('feedbackBox');
+  fb.className = `feedback-box show ${isCorrect?'correct-fb':'wrong-fb'}`;
+  fb.innerHTML = `<div class="feedback-title">${title}</div><div>${exp}</div>`;
+}
+
+function nextQuestion(){
+  current++;
+  if(current>=10){ finishQuiz(); return; }
+  renderQuestion();
+}
+
+// ===== FINISH =====
+function finishQuiz(){
+  clearInterval(timer);
+  const rank = saveScore(playerName, score, correct);
+  const wrong = 10 - correct;
+  const acc = Math.round((correct/10)*100);
+
+  // Result emojis
+  let emoji='🎯', title='ทำได้ดีมาก!';
+  if(score>=400){ emoji='🥇'; title='ยอดเยี่ยมสุดๆ!' }
+  else if(score>=300){ emoji='🥈'; title='เก่งมากเลย!' }
+  else if(score>=200){ emoji='🥉'; title='ไม่เลวเลย!' }
+  else if(score>=100){ emoji='💪'; title='พยายามต่อไป!' }
+  else { emoji='📚'; title='ต้องอ่านเพิ่มนิดนึง!' }
+
+  $('resultEmoji').textContent = emoji;
+  $('resultTitle').textContent = title;
+  $('finalScore').textContent = score;
+  $('statCorrect').textContent = correct;
+  $('statWrong').textContent = wrong;
+  $('statAccuracy').textContent = acc+'%';
+  $('statRank').textContent = '#'+rank;
+
+  showPage('pg-result');
+  if(score>=300) bigConfetti();
+}
+
+// ===== LEADERBOARD =====
+function showBoard(){
+  loadBoard();
+  showPage('pg-board');
+}
+
+function loadBoard(){
+  const scores = getScores();
+  const list = $('boardList');
+  if(!scores.length){
+    list.innerHTML='<div style="text-align:center;color:var(--muted);padding:32px;">ยังไม่มีคะแนน<br>เป็นคนแรกที่เล่นได้เลย!</div>';
+    return;
+  }
+  const rankIcons = ['🥇','🥈','🥉'];
+  list.innerHTML = scores.slice(0,20).map((s,i)=>{
+    const isMe = s.name===playerName;
+    const cls = i===0?'top1':i===1?'top2':i===2?'top3':'';
+    return `<div class="board-item ${cls} ${isMe?'me':''}">
+      <span class="rank-badge">${rankIcons[i]||('#'+(i+1))}</span>
+      <div class="board-name">${s.name}${isMe?' 👤':''}<small>${s.correct}/10 ถูก • ${Math.round((s.correct/10)*100)}% แม่นยำ</small></div>
+      <div class="board-pts"><div class="pts-num">${s.pts}</div><div class="pts-label">คะแนน</div></div>
+    </div>`;
+  }).join('');
+}
+
+function goHome(){
+  $('nameInput').value = playerName;
+  showPage('pg-welcome');
+}
+
+function replayQuiz(){
+  startQuiz();
+}
+
+// ===== CONFETTI =====
+function confetti(n=20){
+  const w = $('confetti');
+  const colors = ['#F4B942','#22C55E','#60CFFF','#E8425A','#A78BFA','#F97316'];
+  for(let i=0;i<n;i++){
+    const d = document.createElement('div');
+    d.className='dot';
+    d.style.cssText=`left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.3}s;`;
+    w.appendChild(d);
+    setTimeout(()=>d.remove(), 4000);
+  }
+}
+function bigConfetti(){ confetti(60); }
 </script>
 </body>
 </html>
